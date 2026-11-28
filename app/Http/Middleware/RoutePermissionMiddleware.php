@@ -16,7 +16,11 @@ class RoutePermissionMiddleware
         'api.roles.index',
         'api.menuCategories.listTopCategories',
         'api.auth.logout',
-        'api.technicalSheets.pdf'
+        'api.technicalSheets.pdf',
+        'api.printers.index',
+        'api.printers.store',
+        'api.printers.update',
+        'api.printers.show',
     ];
     /**
      * Handle an incoming request.
