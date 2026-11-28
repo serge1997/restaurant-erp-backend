@@ -7,6 +7,7 @@ use App\Http\Requests\TechnicalSheet\TechnicalSheetCreateRequest;
 use App\Http\Requests\TechnicalSheet\TechnicalSheetUpdateRequest;
 use App\Models\MenuItem;
 use App\Modules\TechnicalSheet\UseCases\TechnicalSheetCreateUseCase;
+use App\Modules\TechnicalSheet\UseCases\TechnicalSheetDocumentPdfUseCase;
 use App\Modules\TechnicalSheet\UseCases\TechnicalSheetUpdateUseCase;
 use App\Modules\TechnicalSheet\UseCases\TecnhicalSheetListUseCase;
 use Illuminate\Http\JsonResponse;
@@ -36,5 +37,12 @@ class TechnicalSheetController extends BaseApiController
         $useCase = $this->container->get(TechnicalSheetUpdateUseCase::class);
         $useCase->execute($request);
         return $this->apiResponse("ficha técnica alterada com successo!.");
+    }
+
+    public function pdf(MenuItem $menuItem)
+    {
+        /** @var TechnicalSheetDocumentPdfUseCase $useCase */
+        $useCase = $this->container->get(TechnicalSheetDocumentPdfUseCase::class);
+        return $useCase->execute($menuItem);
     }
 }

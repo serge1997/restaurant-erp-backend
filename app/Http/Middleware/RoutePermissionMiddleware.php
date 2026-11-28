@@ -15,7 +15,8 @@ class RoutePermissionMiddleware
         'api.modules.index',
         'api.roles.index',
         'api.menuCategories.listTopCategories',
-        'api.auth.logout'
+        'api.auth.logout',
+        'api.technicalSheets.pdf'
     ];
     /**
      * Handle an incoming request.
