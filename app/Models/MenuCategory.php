@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class MenuCategory extends BaseModel
 {
-
+    public static array $withoutSideDish = [3, 28];
     protected $casts = [
         'is_active' => 'boolean',
         'type' => MenuCategoryTypeEnum::class

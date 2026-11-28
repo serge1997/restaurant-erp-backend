@@ -36,7 +36,8 @@ class MenuItemResource extends JsonResource
             "enable_technical_sheet"    => [
                 "label"     => $this->enableTechnicalSheetLabel(),
                 "value"     => $this->enable_technical_sheet
-            ]
+            ],
+            "use_side_dish"   => $this->useSideDish()
         ];
     }
 }

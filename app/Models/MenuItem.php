@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Foundation\Base\BaseModel;
+use App\Modules\MenuCategory\Enums\MenuCategoryTypeEnum;
 use App\Modules\MenuItem\Enums\FeaturedMenuItemEnum;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -117,5 +118,13 @@ class MenuItem extends BaseModel
     public function getPriceToUse(): float
     {
         return $this->usePromotionalPrice() ? $this->promotional_price : $this->price;
+    }
+
+    public function useSideDish(): bool
+    {
+        if(in_array($this->category_id, MenuCategory::$withoutSideDish) || $this->category->type == MenuCategoryTypeEnum::BEVERAGE){
+            return false;
+        }
+        return true;
     }
 }
