@@ -29,7 +29,8 @@ class MenuItemResource extends JsonResource
             ],
             "category"  => [
                 "id"    => $this->category->id,
-                "name"  => $this->category->name
+                "name"  => $this->category->name,
+                "type"  => $this->category->type->value
             ],
             "is_active" => $this->is_active,
             "featured_types"            => $this->featured_types,

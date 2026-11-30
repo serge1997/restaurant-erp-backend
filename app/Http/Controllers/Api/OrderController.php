@@ -17,6 +17,7 @@ use App\Modules\Order\UseCases\OrderTransfertUseCase;
 use App\Modules\Order\UseCases\OrderUpdatePaymentMethodUseCase;
 use App\Modules\Order\UseCases\OrderUpdateUseCase;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
 
 class OrderController extends BaseApiController
 {
@@ -34,7 +35,7 @@ class OrderController extends BaseApiController
         /** @var OrderCreateUseCase $useCase */
         $useCase = $this->container->get(OrderCreateUseCase::class);
         $useCase->execute($rtequest);
-        return $this->apiResponse("pedido criado com sucesso");
+        return $this->apiResponse(message: "pedido criado com sucesso", status: Response::HTTP_CREATED);
     }
 
     public function show(Order $order)

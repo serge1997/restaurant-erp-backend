@@ -22,6 +22,8 @@ class AuthResource extends JsonResource
             'restaurant'    => [
                 'id'    => $this->restaurant_id,
                 'name'  => $this->restaurant->name,
+                'corporate_name'    => $this->restaurant->corporate_name,
+                'corporate_registration'    => $this->restaurant->corporate_registration,
                 'logo'  => $this->restaurant->logo,
                 'inicial'   => $this->restaurant->nameInicial(),
                 'chain' => [
